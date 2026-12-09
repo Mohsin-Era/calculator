@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator">
+
+        <h1>Calculator</h1>
+
+        <form method="POST" action="/">
+
+            <input type="number" name="num1"
+                   placeholder="First Number"
+                   step="any" required>
+
+            <input type="number" id="num2" name="num2"
+                   placeholder="Second Number"
+                   step="any" required>
+
+            <select name="operation" id="operation">
+                <option value="add">Addition (+)</option>
+                <option value="subtract">Subtraction (-)</option>
+                <option value="multiply">Multiplication (*)</option>
+                <option value="divide">Division (/)</option>
+                <option value="square">Square (x²)</option>
+            </select>
+
+            <button type="submit">Calculate</button>0
+
+        </form>
+
+        <div class="result">
+            Result: {{result}}
+        </div>
+
+        <a href="/">Clear</a>
+
+    </div>
+
+    <script>
+        const operation = document.getElementById("operation");
+        const num2 = document.getElementById("num2");
+
+        // Hide the second number box when Square is selected
+        function updateSecondNumber() {
+            const isSquare = operation.value === "square";
+            num2.required = !isSquare;
+            num2.disabled = isSquare;
+            num2.hidden = isSquare;
+        }
+
+        operation.addEventListener("change", updateSecondNumber);
+        updateSecondNumber();
+    </script>
+
+</body>
+</html>
